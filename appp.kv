@@ -1,0 +1,274 @@
+#:kivy 2.2.1
+#: import FadeTransition kivy.uix.screenmanager.FadeTransition
+
+
+WindowManager:
+    MainScreen:
+        id: main
+<NoteSwiper@MDSwiperItem>:
+    MDBoxLayout:
+        orientation: 'vertical'
+        MDBoxLayout:
+            size_hint: 1 , .1
+            MDLabel:
+                halign: 'left'
+                text: '   Note From: 07/14/2023'
+                size_hint: 1 , .5
+                color: 0 , 0 , 0 , 1
+            MDRectangleFlatButton:
+                halign: 'left'
+                text: 'X'
+                size_hint: .1 , .5
+                text_color: 0 , 0 , 0 , 1
+
+        MDTextField:
+            hint_text: "Type or I pull Grandma's cord."
+            multiline: True
+            mode: 'fill'
+            size_hint: 1 , .9
+
+
+        
+<MainScreen>:
+    name: 'main'
+    MDFloatLayout:
+        size: self.size
+        pops: self.pos
+        CustomBackdrop:
+            id: backdrop
+            size: self.size
+            title: 'Personal Multipurpose App'
+            radius_left: '20dp'
+            radius_right: '20dp'
+            header_text: '                                               Click The Button ->'
+            left_action_items: [['']]
+            front_layer_color: app.theme_cls.accent_color
+            #back_layer_color: .398 , .782 , .841 , 1
+            MDBackdropBackLayer:
+                MDSwiper:
+                    size_hint_y: None
+                    height: dp(500)
+                    pos_hint: {'x': .1 , 'top': .9}
+                    NoteSwiper:
+                    NoteSwiper:
+                    NoteSwiper:
+                    NoteSwiper:
+
+            MDBackdropFrontLayer:
+            #CALCULATOR
+                FloatLayout: 
+                    MDTextField: 
+                        id: field
+                        mode: 'rectangle'
+                        helper_text: 'MAKE YOUR INPUTS BELOW'
+                        max_text_length: 30
+                        halign: 'right'
+                        multiline: False
+                        size_hint: .65 , .1
+                        font_size: 35
+                        pos_hint: {'center_x': .5 , 'top': .91}
+                        
+                    MDLabel: 
+                        text: 'CALCULATOR'
+                        halign: 'center'
+                        size_hint: .5 , .1
+                        font_style: 'H5'
+                        pos_hint: {'center_x': .5 , 'center_y': .94}
+                        theme_text_color: 'Custom'
+                        text_color: .22 , .6 , 1 , .35
+
+                    MDRectangleFlatButton: 
+                        text: 'C'
+                        size_hint: .2 , .08
+                        pos_hint: {'top': .775 , 'right': .285}
+                        font_style: 'H5'
+                        theme_text_color: 'Custom'
+                        text_color: 1,.2,.5,1
+                        md_bg_color: .7,.4,.4,.3
+                        on_press: root.clear_contents()
+                        
+                    MDRectangleFlatButton: 
+                        text: '7'
+                        size_hint: .2 , .08
+                        pos_hint: {'top': .689 , 'right': .285}
+                        font_style: 'H5'
+                        on_press: root.button_press('7')
+                        
+                    MDRectangleFlatButton: 
+                        text: '4'
+                        size_hint: .2 , .08
+                        pos_hint: {'top': .603 , 'right': .285}
+                        font_style: 'H5'
+                        on_press: root.button_press('4')
+                        
+                    MDRectangleFlatButton: 
+                        text: '1'
+                        size_hint: .2 , .08
+                        pos_hint: {'top': .517 , 'right': .285}
+                        font_style: 'H5'
+                        on_press: root.button_press('1')
+                        
+                    MDRectangleFlatButton: 
+                        text: '+/-'
+                        size_hint: .2 , .08
+                        pos_hint: {'top': .431 , 'right': .285}
+                        font_style: 'H5'
+                        on_press: root.plusminus()
+
+                    BoxLayout: 
+                        orientation: 'horizontal'
+                        size_hint: .2 , .08
+                        pos_hint: {'top': .775 , 'right': .495}
+                        BezelMDLabel: 
+                            text: '('
+                            size_hint: .5 , 1
+                        BezelMDLabel: 
+                            text: ')'
+                            size_hint: .5 , 1
+
+                    
+                    
+                    #MDRectangleFlatButton: 
+                    #    text: '()'
+                    #    size_hint: .2 , .08
+                    #    pos_hint: {'top': .775 , 'right': .495}
+                    #    font_style: 'H5'
+                    #    theme_text_color: 'Custom'
+                    #    text_color: .7,.6,.8,1
+                    #    md_bg_color: .7,.6,.8,.1
+                        
+                    MDRectangleFlatButton: 
+                        text: '8'
+                        size_hint: .2 , .08
+                        pos_hint: {'top': .689 , 'right': .495}
+                        font_style: 'H5'
+                        on_press: root.button_press('8')
+                        
+                    MDRectangleFlatButton: 
+                        text: '5'
+                        size_hint: .2 , .08
+                        pos_hint: {'top': .603 , 'right': .495}
+                        font_style: 'H5'
+                        on_press: root.button_press('5')
+                        
+                    MDRectangleFlatButton: 
+                        text: '2'
+                        size_hint: .2 , .08
+                        pos_hint: {'top': .517 , 'right': .495}
+                        font_style: 'H5'
+                        on_press: root.button_press('2')
+                        
+                    MDRectangleFlatButton: 
+                        text: '0'
+                        size_hint: .2 , .08
+                        pos_hint: {'top': .431 , 'right': .495}
+                        font_style: 'H5'
+                        on_press: root.button_press('0')
+
+                    MDRectangleFlatButton: 
+                        text: '%'
+                        size_hint: .2 , .08
+                        pos_hint: {'top': .775 , 'right': .705}
+                        font_style: 'H5'
+                        theme_text_color: 'Custom'
+                        text_color: .7,.6,.8,1
+                        md_bg_color: .7,.6,.8,.1
+                        
+                    MDRectangleFlatButton: 
+                        text: '9'
+                        size_hint: .2 , .08
+                        pos_hint: {'top': .689 , 'right': .705}
+                        font_style: 'H5'
+                        on_press: root.button_press('9')
+                        
+                    MDRectangleFlatButton: 
+                        text: '6'
+                        size_hint: .2 , .08
+                        pos_hint: {'top': .603 , 'right': .705}
+                        font_style: 'H5'
+                        on_press: root.button_press('6')
+                        
+                    MDRectangleFlatButton: 
+                        text: '3'
+                        size_hint: .2 , .08
+                        pos_hint: {'top': .517 , 'right': .705}
+                        font_style: 'H5'
+                        on_press: root.button_press('3')
+                        
+                    MDRectangleFlatButton: 
+                        text: '.'
+                        size_hint: .2 , .08
+                        pos_hint: {'top': .431 , 'right': .705}
+                        font_style: 'H5'
+                        on_press: root.button_press('.')
+
+                    MDRectangleFlatButton: 
+                        text: '÷'
+                        size_hint: .2 , .08
+                        pos_hint: {'top': .775 , 'right': .915}
+                        font_style: 'H5'
+                        theme_text_color: 'Custom'
+                        text_color: .7,.6,.8,1
+                        md_bg_color: .7,.6,.8,.1
+                        on_press: root.button_press('/')
+                        
+                    MDRectangleFlatButton: 
+                        text: 'x'
+                        size_hint: .2 , .08
+                        pos_hint: {'top': .689 , 'right': .915}
+                        font_style: 'H5'
+                        theme_text_color: 'Custom'
+                        text_color: .7,.6,.8,1
+                        md_bg_color: .7,.6,.8,.1
+                        on_press: root.button_press('*')
+                        
+                    MDRectangleFlatButton: 
+                        text: '-'
+                        size_hint: .2 , .08
+                        pos_hint: {'top': .603 , 'right': .915}
+                        font_style: 'H5'
+                        theme_text_color: 'Custom'
+                        text_color: .7,.6,.8,1
+                        md_bg_color: .7,.6,.8,.1
+                        on_press: root.button_press('-')#—alt 0151
+                        
+                    MDRectangleFlatButton: 
+                        text: '+'
+                        size_hint: .2 , .08
+                        pos_hint: {'top': .517 , 'right': .915}
+                        font_style: 'H5'
+                        theme_text_color: 'Custom'
+                        text_color: .7,.6,.8,1
+                        md_bg_color: .7,.6,.8,.1
+                        on_press: root.button_press('+')
+                        
+                    MDRectangleFlatButton: 
+                        text: '='
+                        size_hint: .2 , .08
+                        pos_hint: {'top': .431 , 'right': .915}
+                        font_style: 'H5'
+                        theme_text_color: 'Custom'
+                        text_color: 1,1,1,1
+                        md_bg_color: .5,.6,.4,.4
+                        on_press: root.calculate()
+
+                    
+
+                    
+
+
+        MDBoxLayout:
+            id: fab
+            orientation: 'vertical'
+            pos_hint: {'top': .97 , 'right': .9}
+            size_hint: None , None
+            size: '80dp' , '80dp'
+
+            MDFloatingActionButton:
+                icon: 'mushronaught.png'
+                icon_size: '70sp'
+                size_hint: 1 , 1
+                color: app.theme_cls.accent_color
+                pos_hint: {'center_x': .5 , 'center_y': .5}
+                on_release: app.fab_action()
+
